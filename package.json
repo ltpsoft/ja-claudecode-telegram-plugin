@@ -1,0 +1,22 @@
+{
+  "name": "ja-claudecode-telegram-plugin",
+  "version": "0.1.0",
+  "description": "Telegram bridge for Claude Code with per-user, per-chat isolated sessions. Model backend: Alibaba Bailian (Anthropic-compatible endpoint).",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "selftest": "node scripts/engine-selftest.mjs",
+    "sim": "node scripts/bot-sim.mjs",
+    "check:telegram": "node scripts/telegram-reachability.mjs",
+    "check:config": "node -e \"import('./src/config.js').then(m=>{const p=m.assertUsable();console.log(p.length?('✗ '+p.join('; ')):'✓ config ok');console.log(JSON.stringify(m.describe(),null,1))})\""
+  },
+  "dependencies": {
+    "grammy": "^1.46.0"
+  },
+  "license": "MIT",
+  "author": "ltpsoft"
+}

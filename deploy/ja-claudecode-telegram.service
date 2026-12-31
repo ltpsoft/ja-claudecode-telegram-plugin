@@ -1,0 +1,29 @@
+[Unit]
+Description=Claude Code <-> Telegram bridge (ja-claudecode-telegram-plugin)
+Documentation=file://%h/1-Projects/ja-claudecode-telegram-plugin/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/1-Projects/ja-claudecode-telegram-plugin
+ExecStart=/usr/bin/node src/index.js
+# claude lives in the npm global prefix; systemd user units get a bare PATH.
+Environment=PATH=%h/.npm-global/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=25
+
+# The service cgroup includes every spawned `claude` child, so budget for that:
+# roughly 150MB idle + ~400MB per concurrent run.
+MemoryHigh=2G
+MemoryMax=4G
+
+# Claude Code needs to write transcripts under ~/.claude, so no PrivateTmp /
+# ReadOnlyHome hardening here — the sandbox that matters is ALLOWED_CWD_PREFIXES.
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

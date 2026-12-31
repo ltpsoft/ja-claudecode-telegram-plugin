@@ -1,0 +1,12 @@
+[Unit]
+Description=Nightly Claude Code Telegram bridge state backup
+
+[Timer]
+# 03:20 local, and catch up if the box was asleep/off (Persistent=true).
+OnCalendar=*-*-* 03:20:00
+Persistent=true
+RandomizedDelaySec=15m
+Unit=ja-claudecode-backup.service
+
+[Install]
+WantedBy=timers.target

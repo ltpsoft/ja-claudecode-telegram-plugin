@@ -1,0 +1,14 @@
+[Unit]
+Description=Back up Claude Code Telegram bridge state (token, sessions, transcripts)
+
+[Service]
+Type=oneshot
+# Off-box beats on-box: an archive sitting on the same disk as the disaster is
+# a ritual object, not a backup. Set BACKUP_DEST in .env-backup to a remote
+# target, e.g.  BACKUP_DEST=user@backup-host:/srv/backups/claude-telegram
+EnvironmentFile=-%h/1-Projects/ja-claudecode-telegram-plugin/.env-backup
+ExecStart=/usr/bin/bash -c 'cd "$HOME/1-Projects/ja-claudecode-telegram-plugin" && ./deploy/backup-state.sh --to "${BACKUP_DEST:-$HOME/backups}" --transcript-days 30 --quiet'
+TimeoutStartSec=900
+Nice=10
+IONice=yes
+IONicePriority=idle
